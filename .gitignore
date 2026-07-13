@@ -34,3 +34,7 @@ build/
 
 ### Maven local cache ###
 .m2/
+
+hs_err_*.log
+replay_*.log
+src copy/
