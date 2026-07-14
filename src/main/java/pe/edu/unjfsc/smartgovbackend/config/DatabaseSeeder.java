@@ -4,6 +4,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import pe.edu.unjfsc.smartgovbackend.entity.*;
+import pe.edu.unjfsc.smartgovbackend.enums.EstadoExpediente;
 import pe.edu.unjfsc.smartgovbackend.repository.*;
 
 import java.time.LocalDateTime;
@@ -90,7 +91,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             exp.setNroExpedienteAnual("EXP-2026-001");
             exp.setFechaHoraApertura(LocalDateTime.now());
             exp.setAsuntoGeneral("Trámite de Licencia de Funcionamiento");
-            exp.setEstadoGlobal("PENDIENTE");
+            exp.setEstadoGlobal(EstadoExpediente.PENDIENTE);
             expedienteGeneralRepository.save(exp);
         }
 

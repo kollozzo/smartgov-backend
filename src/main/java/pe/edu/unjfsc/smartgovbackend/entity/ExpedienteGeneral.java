@@ -3,6 +3,7 @@ package pe.edu.unjfsc.smartgovbackend.entity;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import pe.edu.unjfsc.smartgovbackend.enums.EstadoExpediente;
 
 @Entity
 @Table(name = "expedientes_generales")
@@ -25,13 +26,14 @@ public class ExpedienteGeneral implements Serializable {
     @Column(name = "asunto_general", columnDefinition = "TEXT")
     private String asuntoGeneral;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "estado_global", length = 50, nullable = false)
-    private String estadoGlobal;
+    private EstadoExpediente estadoGlobal;
 
 
     public ExpedienteGeneral() {}
 
-    public ExpedienteGeneral(Integer idExpediente, String nroExpedienteAnual, LocalDateTime fechaHoraApertura, String asuntoGeneral, String estadoGlobal) {
+    public ExpedienteGeneral(Integer idExpediente, String nroExpedienteAnual, LocalDateTime fechaHoraApertura, String asuntoGeneral, EstadoExpediente estadoGlobal) {
         this.idExpediente = idExpediente;
         this.nroExpedienteAnual = nroExpedienteAnual;
         this.fechaHoraApertura = fechaHoraApertura;
@@ -72,11 +74,11 @@ public class ExpedienteGeneral implements Serializable {
         this.asuntoGeneral = asuntoGeneral;
     }
 
-    public String getEstadoGlobal() {
+    public EstadoExpediente getEstadoGlobal() {
         return estadoGlobal;
     }
 
-    public void setEstadoGlobal(String estadoGlobal) {
+    public void setEstadoGlobal(EstadoExpediente estadoGlobal) {
         this.estadoGlobal = estadoGlobal;
     }
 }

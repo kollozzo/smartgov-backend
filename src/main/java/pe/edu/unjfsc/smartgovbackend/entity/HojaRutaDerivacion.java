@@ -3,6 +3,8 @@ package pe.edu.unjfsc.smartgovbackend.entity;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import pe.edu.unjfsc.smartgovbackend.enums.PrioridadEnvio;
+import pe.edu.unjfsc.smartgovbackend.enums.EstadoDerivacion;
 
 @Entity
 @Table(name = "hojas_ruta_derivaciones")
@@ -33,8 +35,9 @@ public class HojaRutaDerivacion implements Serializable {
     @Column(name = "fecha_hora_despacho", nullable = false)
     private LocalDateTime fechaHoraDespacho;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "prioridad_envio", length = 30)
-    private String prioridadEnvio; // Representa el ENUM (e.g. ALTA, MEDIA, BAJA)
+    private PrioridadEnvio prioridadEnvio;
 
     @Column(name = "fecha_hora_recepcion")
     private LocalDateTime fechaHoraRecepcion;
@@ -43,13 +46,14 @@ public class HojaRutaDerivacion implements Serializable {
     @Column(name = "observaciones_receptor", columnDefinition = "TEXT")
     private String observacionesReceptor;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "estado_derivacion", length = 50)
-    private String estadoDerivacion; // Representa el ENUM (e.g. EN_PROCESO, COMPLETADO)
+    private EstadoDerivacion estadoDerivacion;
 
 
     public HojaRutaDerivacion() {}
 
-    public HojaRutaDerivacion(Integer idDerivacion, String codigoBarrasSeguimiento, DocumentoIngresado documento, PersonalEspecialista empleadoAsignado, Oficina oficinaProcedencia, LocalDateTime fechaHoraDespacho, String prioridadEnvio, LocalDateTime fechaHoraRecepcion, String observacionesReceptor, String estadoDerivacion) {
+    public HojaRutaDerivacion(Integer idDerivacion, String codigoBarrasSeguimiento, DocumentoIngresado documento, PersonalEspecialista empleadoAsignado, Oficina oficinaProcedencia, LocalDateTime fechaHoraDespacho, PrioridadEnvio prioridadEnvio, LocalDateTime fechaHoraRecepcion, String observacionesReceptor, EstadoDerivacion estadoDerivacion) {
         this.idDerivacion = idDerivacion;
         this.codigoBarrasSeguimiento = codigoBarrasSeguimiento;
         this.documento = documento;
@@ -111,11 +115,11 @@ public class HojaRutaDerivacion implements Serializable {
         this.fechaHoraDespacho = fechaHoraDespacho;
     }
 
-    public String getPrioridadEnvio() {
+    public PrioridadEnvio getPrioridadEnvio() {
         return prioridadEnvio;
     }
 
-    public void setPrioridadEnvio(String prioridadEnvio) {
+    public void setPrioridadEnvio(PrioridadEnvio prioridadEnvio) {
         this.prioridadEnvio = prioridadEnvio;
     }
 
@@ -135,11 +139,11 @@ public class HojaRutaDerivacion implements Serializable {
         this.observacionesReceptor = observacionesReceptor;
     }
 
-    public String getEstadoDerivacion() {
+    public EstadoDerivacion getEstadoDerivacion() {
         return estadoDerivacion;
     }
 
-    public void setEstadoDerivacion(String estadoDerivacion) {
+    public void setEstadoDerivacion(EstadoDerivacion estadoDerivacion) {
         this.estadoDerivacion = estadoDerivacion;
     }
 }

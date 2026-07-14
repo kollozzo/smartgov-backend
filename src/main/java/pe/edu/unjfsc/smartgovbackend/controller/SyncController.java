@@ -1,5 +1,6 @@
 package pe.edu.unjfsc.smartgovbackend.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +29,7 @@ public class SyncController {
 
 
     @PostMapping("/push")
-    public ResponseEntity<SyncPushResponse> pushData(@RequestBody SyncPushRequest request) {
+    public ResponseEntity<SyncPushResponse> pushData(@Valid @RequestBody SyncPushRequest request) {
         return ResponseEntity.ok(syncService.pushClientData(request));
     }
 }
