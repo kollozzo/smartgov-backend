@@ -5,6 +5,8 @@ import jakarta.validation.constraints.Size;
 
 public class AdministradoDireccionRequest {
 
+    private Integer idDireccion;
+
     @NotNull(message = "El ID de administrado es obligatorio")
     private Integer idAdministrado;
 
@@ -23,6 +25,14 @@ public class AdministradoDireccionRequest {
     @Size(max = 50)
     private String ciudad;
 
+
+    public Integer getIdDireccion() {
+        return idDireccion;
+    }
+
+    public void setIdDireccion(Integer idDireccion) {
+        this.idDireccion = idDireccion;
+    }
 
     public Integer getIdAdministrado() {
         return idAdministrado;

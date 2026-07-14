@@ -32,6 +32,10 @@ public class SyncService {
     @Autowired private DocumentoIngresadoService documentoService;
     @Autowired private HojaRutaDerivacionService derivacionService;
     @Autowired private ActaArchivamientoService actaService;
+    @Autowired private OficinaService oficinaService;
+    @Autowired private TipoDocumentoService tipoDocumentoService;
+    @Autowired private PersonalEspecialistaService personalService;
+    @Autowired private ArchivoFisicoCentralService archivoFisicoService;
 
     @Transactional(readOnly = true)
     public SyncPullResponse pullAllData() {
@@ -60,6 +64,10 @@ public class SyncService {
         List<DocumentoIngresado> documentosSincronizados = new ArrayList<>();
         List<HojaRutaDerivacion> derivacionesSincronizadas = new ArrayList<>();
         List<ActaArchivamiento> actasSincronizadas = new ArrayList<>();
+        List<Oficina> oficinasSincronizadas = new ArrayList<>();
+        List<TipoDocumento> tiposDocumentosSincronizados = new ArrayList<>();
+        List<PersonalEspecialista> personalSincronizado = new ArrayList<>();
+        List<ArchivoFisicoCentral> ubicacionesSincronizadas = new ArrayList<>();
 
         Map<Integer, Integer> administradoIdMap = new HashMap<>();
         Map<Integer, Integer> expedienteIdMap = new HashMap<>();
@@ -94,7 +102,11 @@ public class SyncService {
                 dir.setCiudad(dirReq.getCiudad());
                 
                 Integer parentId = administradoIdMap.getOrDefault(dirReq.getIdAdministrado(), dirReq.getIdAdministrado());
-                direccionesSincronizadas.add(direccionService.guardar(dir, parentId));
+                if (dirReq.getIdDireccion() != null && dirReq.getIdDireccion() > 0) {
+                    direccionesSincronizadas.add(direccionService.actualizar(dirReq.getIdDireccion(), dir, parentId));
+                } else {
+                    direccionesSincronizadas.add(direccionService.guardar(dir, parentId));
+                }
             }
         }
 
@@ -169,8 +181,60 @@ public class SyncService {
             }
         }
 
+        // --- 7. Oficinas ---
+        if (request.getOficinas() != null) {
+            for (Oficina ofi : request.getOficinas()) {
+                if (ofi.getIdOficina() != null && ofi.getIdOficina() > 0) {
+                    oficinasSincronizadas.add(oficinaService.actualizar(ofi.getIdOficina(), ofi));
+                } else {
+                    ofi.setIdOficina(null);
+                    oficinasSincronizadas.add(oficinaService.guardar(ofi));
+                }
+            }
+        }
+
+        // --- 8. Tipos Documentos ---
+        if (request.getTiposDocumentos() != null) {
+            for (TipoDocumento td : request.getTiposDocumentos()) {
+                if (td.getIdTipoDocumento() != null && td.getIdTipoDocumento() > 0) {
+                    tiposDocumentosSincronizados.add(tipoDocumentoService.actualizar(td.getIdTipoDocumento(), td));
+                } else {
+                    td.setIdTipoDocumento(null);
+                    tiposDocumentosSincronizados.add(tipoDocumentoService.guardar(td));
+                }
+            }
+        }
+
+        // --- 9. Personal ---
+        if (request.getPersonal() != null) {
+            for (PersonalEspecialistaRequest perReq : request.getPersonal()) {
+                PersonalEspecialista per = new PersonalEspecialista();
+                per.setCodigoEmpleado(perReq.getCodigoEmpleado());
+                per.setNombreCompleto(perReq.getNombreCompleto());
+                per.setCargo(perReq.getCargo());
+                if (perReq.getIdEmpleado() != null && perReq.getIdEmpleado() > 0) {
+                    personalSincronizado.add(personalService.actualizar(perReq.getIdEmpleado(), per, perReq.getIdOficina()));
+                } else {
+                    personalSincronizado.add(personalService.guardar(per, perReq.getIdOficina()));
+                }
+            }
+        }
+
+        // --- 10. Ubicaciones Físicas ---
+        if (request.getUbicacionesFisicas() != null) {
+            for (ArchivoFisicoCentral ubi : request.getUbicacionesFisicas()) {
+                if (ubi.getIdUbicacion() != null && ubi.getIdUbicacion() > 0) {
+                    ubicacionesSincronizadas.add(archivoFisicoService.actualizar(ubi.getIdUbicacion(), ubi));
+                } else {
+                    ubi.setIdUbicacion(null);
+                    ubicacionesSincronizadas.add(archivoFisicoService.guardar(ubi));
+                }
+            }
+        }
+
         return new SyncPushResponse("SUCCESS", administradosSincronizados, direccionesSincronizadas,
-                expedientesSincronizados, documentosSincronizados, derivacionesSincronizadas, actasSincronizadas);
+                expedientesSincronizados, documentosSincronizados, derivacionesSincronizadas, actasSincronizadas,
+                oficinasSincronizadas, tiposDocumentosSincronizados, personalSincronizado, ubicacionesSincronizadas);
     }
 }
 

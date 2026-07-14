@@ -11,7 +11,43 @@ public class SyncPushRequest {
     private List<DocumentoIngresadoRequest> documentos;
     private List<HojaRutaDerivacionRequest> derivaciones;
     private List<ActaArchivamientoRequest> actas;
+    private List<Oficina> oficinas;
+    private List<TipoDocumento> tiposDocumentos;
+    private List<PersonalEspecialistaRequest> personal;
+    private List<ArchivoFisicoCentral> ubicacionesFisicas;
 
+
+    public List<Oficina> getOficinas() {
+        return oficinas;
+    }
+
+    public void setOficinas(List<Oficina> oficinas) {
+        this.oficinas = oficinas;
+    }
+
+    public List<TipoDocumento> getTiposDocumentos() {
+        return tiposDocumentos;
+    }
+
+    public void setTiposDocumentos(List<TipoDocumento> tiposDocumentos) {
+        this.tiposDocumentos = tiposDocumentos;
+    }
+
+    public List<PersonalEspecialistaRequest> getPersonal() {
+        return personal;
+    }
+
+    public void setPersonal(List<PersonalEspecialistaRequest> personal) {
+        this.personal = personal;
+    }
+
+    public List<ArchivoFisicoCentral> getUbicacionesFisicas() {
+        return ubicacionesFisicas;
+    }
+
+    public void setUbicacionesFisicas(List<ArchivoFisicoCentral> ubicacionesFisicas) {
+        this.ubicacionesFisicas = ubicacionesFisicas;
+    }
 
     public List<Administrado> getAdministrados() {
         return administrados;

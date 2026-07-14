@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Size;
 
 public class PersonalEspecialistaRequest {
 
+    private Integer idEmpleado;
+
     @NotBlank(message = "El código de empleado es obligatorio")
     @Size(max = 20)
     private String codigoEmpleado;
@@ -21,6 +23,14 @@ public class PersonalEspecialistaRequest {
     @NotNull(message = "El ID de oficina es obligatorio")
     private Integer idOficina;
 
+
+    public Integer getIdEmpleado() {
+        return idEmpleado;
+    }
+
+    public void setIdEmpleado(Integer idEmpleado) {
+        this.idEmpleado = idEmpleado;
+    }
 
     public String getCodigoEmpleado() {
         return codigoEmpleado;
