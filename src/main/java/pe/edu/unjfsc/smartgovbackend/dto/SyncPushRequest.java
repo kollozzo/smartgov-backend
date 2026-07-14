@@ -1,21 +1,20 @@
 package pe.edu.unjfsc.smartgovbackend.dto;
 
-import jakarta.validation.Valid;
 import pe.edu.unjfsc.smartgovbackend.entity.*;
 import java.util.List;
 
 public class SyncPushRequest {
 
-    private @Valid List<Administrado> administrados;
-    private @Valid List<AdministradoDireccionRequest> direcciones;
-    private @Valid List<ExpedienteGeneral> expedientes;
-    private @Valid List<DocumentoIngresadoRequest> documentos;
-    private @Valid List<HojaRutaDerivacionRequest> derivaciones;
-    private @Valid List<ActaArchivamientoRequest> actas;
-    private @Valid List<Oficina> oficinas;
-    private @Valid List<TipoDocumento> tiposDocumentos;
-    private @Valid List<PersonalEspecialistaRequest> personal;
-    private @Valid List<ArchivoFisicoCentral> ubicacionesFisicas;
+    private List<Administrado> administrados;
+    private List<AdministradoDireccionRequest> direcciones;
+    private List<ExpedienteGeneral> expedientes;
+    private List<DocumentoIngresadoRequest> documentos;
+    private List<HojaRutaDerivacionRequest> derivaciones;
+    private List<ActaArchivamientoRequest> actas;
+    private List<Oficina> oficinas;
+    private List<TipoDocumento> tiposDocumentos;
+    private List<PersonalEspecialistaRequest> personal;
+    private List<ArchivoFisicoCentral> ubicacionesFisicas;
 
 
     public List<Oficina> getOficinas() {

@@ -4,8 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
-import pe.edu.unjfsc.smartgovbackend.enums.EstadoDerivacion;
-import pe.edu.unjfsc.smartgovbackend.enums.PrioridadEnvio;
 
 public class HojaRutaDerivacionRequest {
 
@@ -34,13 +32,15 @@ public class HojaRutaDerivacionRequest {
 
     private LocalDateTime fechaHoraDespacho;
 
-    private PrioridadEnvio prioridadEnvio;
+    @Size(max = 30)
+    private String prioridadEnvio;
 
     private LocalDateTime fechaHoraRecepcion;
 
     private String observacionesReceptor;
 
-    private EstadoDerivacion estadoDerivacion;
+    @Size(max = 50)
+    private String estadoDerivacion;
 
 
     public String getCodigoBarrasSeguimiento() {
@@ -83,11 +83,11 @@ public class HojaRutaDerivacionRequest {
         this.fechaHoraDespacho = fechaHoraDespacho;
     }
 
-    public PrioridadEnvio getPrioridadEnvio() {
+    public String getPrioridadEnvio() {
         return prioridadEnvio;
     }
 
-    public void setPrioridadEnvio(PrioridadEnvio prioridadEnvio) {
+    public void setPrioridadEnvio(String prioridadEnvio) {
         this.prioridadEnvio = prioridadEnvio;
     }
 
@@ -107,11 +107,11 @@ public class HojaRutaDerivacionRequest {
         this.observacionesReceptor = observacionesReceptor;
     }
 
-    public EstadoDerivacion getEstadoDerivacion() {
+    public String getEstadoDerivacion() {
         return estadoDerivacion;
     }
 
-    public void setEstadoDerivacion(EstadoDerivacion estadoDerivacion) {
+    public void setEstadoDerivacion(String estadoDerivacion) {
         this.estadoDerivacion = estadoDerivacion;
     }
 }
